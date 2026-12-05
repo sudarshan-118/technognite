@@ -11,9 +11,9 @@
   overflow: clip;
   background:
     radial-gradient(
-      ellipse 78% 64% at 50% 42%,
-      rgba(16, 46, 98, 0.92) 0%,
-      rgba(11, 35, 78, 0.72) 45%,
+      ellipse 80% 66% at 50% 42%,
+      rgba(22, 58, 120, 0.96) 0%,
+      rgba(16, 46, 98, 0.86) 44%,
       var(--midnight-navy) 100%
     );
 }
@@ -24,10 +24,10 @@
   pointer-events: none;
   background:
     radial-gradient(
-      circle at 50% 41%,
-      rgba(201, 164, 92, 0.09) 0%,
-      rgba(16, 46, 98, 0.24) 36%,
-      transparent 72%
+      ellipse 68% 54% at 50% 42%,
+      rgba(201, 164, 92, 0.14) 0%,
+      rgba(34, 76, 148, 0.28) 42%,
+      transparent 76%
     );
 }
 
@@ -80,6 +80,31 @@
   height: var(--logo-size);
 }
 
+/* Soft borderless satin illumination melting into the navy background so dark navy lettering reads crisply */
+.logo-stage-wrapper::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 222%;
+  height: 158%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(228, 234, 243, 0.88) 0%,
+    rgba(218, 226, 239, 0.83) 38%,
+    rgba(202, 214, 232, 0.73) 56%,
+    rgba(164, 182, 214, 0.48) 67%,
+    rgba(110, 138, 186, 0.24) 78%,
+    rgba(52, 86, 146, 0.08) 89%,
+    rgba(16, 46, 98, 0) 100%
+  );
+  opacity: 0;
+  animation: orbitalFadeIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+}
+
 .orbital-geometry {
   position: absolute;
   left: 50%;
@@ -106,16 +131,17 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 126%;
-  height: 126%;
+  width: 134%;
+  height: 134%;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  z-index: 1;
   background: radial-gradient(
     circle,
-    rgba(201, 164, 92, 0.32) 0%,
-    rgba(201, 164, 92, 0.14) 44%,
-    rgba(201, 164, 92, 0) 72%
+    rgba(201, 164, 92, 0.24) 0%,
+    rgba(201, 164, 92, 0.14) 48%,
+    rgba(201, 164, 92, 0) 76%
   );
   will-change: transform, opacity;
   animation: haloPulse 6.5s ease-in-out infinite alternate;
@@ -124,7 +150,7 @@
 /* Transparent logo presentation stage matching page background */
 .logo-plaque {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   height: 100%;
   background: transparent;
@@ -366,6 +392,7 @@
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   .orbital-geometry,
+  .logo-stage-wrapper::before,
   .logo-plaque,
   .headline,
   .gold-accent-line,
@@ -376,7 +403,8 @@
     transform: none;
   }
 
-  .orbital-geometry {
+  .orbital-geometry,
+  .logo-stage-wrapper::before {
     transform: translate(-50%, -50%);
   }
 
